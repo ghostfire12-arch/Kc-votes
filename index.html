@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="KC Votes — Your complete guide to voter registration, polling locations, and election information for Kansas City residents." />
+  <title>KC Votes — Kansas City Civic Engagement Guide</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#" class="nav__logo">
+        <span class="nav__logo-mark">KC</span>
+        <span class="nav__logo-text">Votes</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="#register">Register</a></li>
+        <li><a href="#deadlines">Deadlines</a></li>
+        <li><a href="#polling">Polling</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a href="#register" class="btn btn--nav">Register to Vote</a>
+      <button class="nav__hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav__mobile" id="mobile-menu">
+      <ul>
+        <li><a href="#register">Register</a></li>
+        <li><a href="#deadlines">Deadlines</a></li>
+        <li><a href="#polling">Polling</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#register" class="btn btn--primary">Register to Vote</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero__bg">
+      <div class="hero__shape hero__shape--1"></div>
+      <div class="hero__shape hero__shape--2"></div>
+      <div class="hero__shape hero__shape--3"></div>
+    </div>
+    <div class="container">
+      <div class="hero__content">
+        <div class="hero__badge">Kansas City, Missouri &amp; Kansas</div>
+        <h1 class="hero__title">
+          Your Voice.<br />
+          Your City.<br />
+          <span class="hero__title--accent">Your Vote.</span>
+        </h1>
+        <p class="hero__subtitle">
+          Everything Kansas City residents need to register, prepare, and show up on Election Day. Simple, clear, and built for KC.
+        </p>
+        <div class="hero__actions">
+          <a href="#register" class="btn btn--primary btn--lg">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+            Register to Vote
+          </a>
+          <a href="#polling" class="btn btn--outline btn--lg">Find My Polling Place</a>
+        </div>
+        <div class="hero__stats">
+          <div class="hero__stat">
+            <span class="hero__stat-number">28</span>
+            <span class="hero__stat-label">Days to register before election</span>
+          </div>
+          <div class="hero__stat-divider"></div>
+          <div class="hero__stat">
+            <span class="hero__stat-number">18+</span>
+            <span class="hero__stat-label">Age to vote in Missouri &amp; Kansas</span>
+          </div>
+          <div class="hero__stat-divider"></div>
+          <div class="hero__stat">
+            <span class="hero__stat-number">100%</span>
+            <span class="hero__stat-label">Free to register</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Alert Banner -->
+  <div class="alert-banner">
+    <div class="container">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <strong>Upcoming:</strong>&nbsp;November General Election — Registration deadline is&nbsp;<strong>October 8, 2025</strong>. Don't miss it!
+    </div>
+  </div>
+
+  <!-- How to Register -->
+  <section class="section" id="register">
+    <div class="container">
+      <div class="section__header">
+        <div class="section__tag">Get Started</div>
+        <h2 class="section__title">How to Register to Vote</h2>
+        <p class="section__subtitle">Registering is free, fast, and takes just a few minutes. Choose the method that works best for you.</p>
+      </div>
+
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-card__number">01</div>
+          <div class="step-card__icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/><line x1="9" y1="15" x2="11" y2="15"/></svg>
+          </div>
+          <h3>Check Your Eligibility</h3>
+          <p>You must be a U.S. citizen, at least 17½ years old (18 by Election Day), and a Missouri or Kansas resident. Past convictions may not disqualify you — check your state's rules.</p>
+          <a href="https://www.sos.mo.gov/elections/goVoteMissouri/amIEligible" target="_blank" rel="noopener" class="step-card__link">Check MO eligibility →</a>
+        </div>
+
+        <div class="step-card step-card--featured">
+          <div class="step-card__badge">Easiest</div>
+          <div class="step-card__number">02</div>
+          <div class="step-card__icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 12 17 16 21"/></svg>
+          </div>
+          <h3>Register Online</h3>
+          <p>Missouri and Kansas both offer fast online registration. You'll need your driver's license or state ID. The whole process takes under 5 minutes.</p>
+          <div class="step-card__links">
+            <a href="https://www.sos.mo.gov/elections/goVoteMissouri/register" target="_blank" rel="noopener" class="step-card__link">Register in MO →</a>
+            <a href="https://www.kdor.ks.gov/Apps/VoterReg/Default.aspx" target="_blank" rel="noopener" class="step-card__link">Register in KS →</a>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-card__number">03</div>
+          <div class="step-card__icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <h3>Register by Mail</h3>
+          <p>Download the National Voter Registration Form, fill it out, and mail it to your county election office. Postmarked by the deadline counts!</p>
+          <a href="https://www.eac.gov/voters/national-voter-registration-form" target="_blank" rel="noopener" class="step-card__link">Download form →</a>
+        </div>
+
+        <div class="step-card">
+          <div class="step-card__number">04</div>
+          <div class="step-card__icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h3>Register In-Person</h3>
+          <p>Visit your county election office, the DMV, or any state agency. Same-day registration is available in Missouri at your polling place on Election Day.</p>
+          <a href="#polling" class="step-card__link">Find offices near me →</a>
+        </div>
+      </div>
+
+      <!-- What You Need -->
+      <div class="info-box">
+        <div class="info-box__icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div>
+          <h3>What You'll Need</h3>
+          <ul class="info-box__list">
+            <li>Missouri or Kansas driver's license / state ID number</li>
+            <li>Last 4 digits of your Social Security number</li>
+            <li>Current residential address in Kansas City</li>
+            <li>Date of birth</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deadlines & Calendar -->
+  <section class="section section--alt" id="deadlines">
+    <div class="container">
+      <div class="section__header">
+        <div class="section__tag">Stay on Track</div>
+        <h2 class="section__title">Key Deadlines &amp; Election Calendar</h2>
+        <p class="section__subtitle">Don't let a deadline sneak up on you. Mark these dates in your calendar now.</p>
+      </div>
+
+      <div class="calendar-grid">
+        <div class="calendar-card calendar-card--urgent">
+          <div class="calendar-card__header">
+            <div class="calendar-card__month">OCT</div>
+            <div class="calendar-card__day">8</div>
+          </div>
+          <div class="calendar-card__body">
+            <span class="calendar-card__tag calendar-card__tag--red">MO &amp; KS Deadline</span>
+            <h3>Voter Registration Deadline</h3>
+            <p>Last day to register or update your registration for the November General Election.</p>
+          </div>
+        </div>
+
+        <div class="calendar-card">
+          <div class="calendar-card__header">
+            <div class="calendar-card__month">OCT</div>
+            <div class="calendar-card__day">22</div>
+          </div>
+          <div class="calendar-card__body">
+            <span class="calendar-card__tag calendar-card__tag--blue">Missouri</span>
+            <h3>Absentee Ballot Request Deadline</h3>
+            <p>Last day to request an absentee ballot by mail for the November election.</p>
+          </div>
+        </div>
+
+        <div class="calendar-card">
+          <div class="calendar-card__header">
+            <div class="calendar-card__month">OCT</div>
+            <div class="calendar-card__day">29</div>
+          </div>
+          <div class="calendar-card__body">
+            <span class="calendar-card__tag calendar-card__tag--green">Kansas</span>
+            <h3>Early Voting Begins</h3>
+            <p>Early in-person voting opens across Johnson and Wyandotte counties in Kansas.</p>
+          </div>
+        </div>
+
+        <div class="calendar-card calendar-card--highlight">
+          <div class="calendar-card__header">
+            <div class="calendar-card__month">NOV</div>
+            <div class="calendar-card__day">4</div>
+          </div>
+          <div class="calendar-card__body">
+            <span class="calendar-card__tag calendar-card__tag--gold">Election Day</span>
+            <h3>General Election Day</h3>
+            <p>Polls open 6:00 AM – 7:00 PM. Missouri same-day registration available at your polling place.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timeline -->
+      <div class="timeline">
+        <h3 class="timeline__title">Full Election Timeline</h3>
+        <div class="timeline__items">
+          <div class="timeline__item">
+            <div class="timeline__dot timeline__dot--done"></div>
+            <div class="timeline__content">
+              <span class="timeline__date">Now — Oct 8</span>
+              <span class="timeline__desc">Registration window open</span>
+            </div>
+          </div>
+          <div class="timeline__item">
+            <div class="timeline__dot"></div>
+            <div class="timeline__content">
+              <span class="timeline__date">Oct 9 – Oct 28</span>
+              <span class="timeline__desc">Absentee / mail ballot period (MO)</span>
+            </div>
+          </div>
+          <div class="timeline__item">
+            <div class="timeline__dot"></div>
+            <div class="timeline__content">
+              <span class="timeline__date">Oct 29 – Nov 3</span>
+              <span class="timeline__desc">Early in-person voting (KS)</span>
+            </div>
+          </div>
+          <div class="timeline__item timeline__item--final">
+            <div class="timeline__dot timeline__dot--star"></div>
+            <div class="timeline__content">
+              <span class="timeline__date">Nov 4, 2025</span>
+              <span class="timeline__desc">Election Day — Polls open 6 AM – 7 PM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Find Polling Location -->
+  <section class="section" id="polling">
+    <div class="container">
+      <div class="section__header">
+        <div class="section__tag">Election Day</div>
+        <h2 class="section__title">Find Your Polling Place</h2>
+        <p class="section__subtitle">Look up your assigned polling location, hours, and what ID to bring.</p>
+      </div>
+
+      <div class="polling-grid">
+        <div class="polling-lookup">
+          <div class="lookup-card">
+            <div class="lookup-card__icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </div>
+            <h3>Look Up Your Location</h3>
+            <p>Enter your registered address to find your exact polling place, including accessibility info and parking.</p>
+            <div class="lookup-form">
+              <div class="lookup-form__group">
+                <label for="state-select">My registration state</label>
+                <select id="state-select">
+                  <option value="mo">Missouri (KCMO)</option>
+                  <option value="ks">Kansas (KCK / Johnson Co.)</option>
+                </select>
+              </div>
+              <div class="lookup-buttons">
+                <a href="https://voteroutreach.sos.mo.gov/PRD/voteroutreach/VoterSearch.aspx" target="_blank" rel="noopener" class="btn btn--primary" id="lookup-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  Find My Polling Place
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="polling-info">
+          <div class="polling-detail-card">
+            <div class="polling-detail-card__icon polling-detail-card__icon--blue">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <h4>Polling Hours</h4>
+              <p>Missouri &amp; Kansas polls open <strong>6:00 AM – 7:00 PM</strong> on Election Day. If you're in line by 7 PM, you can still vote.</p>
+            </div>
+          </div>
+
+          <div class="polling-detail-card">
+            <div class="polling-detail-card__icon polling-detail-card__icon--green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            </div>
+            <div>
+              <h4>Photo ID Requirements</h4>
+              <p><strong>Missouri:</strong> Photo ID required (driver's license, passport, military ID, or student ID with signature).</p>
+              <p class="mt-sm"><strong>Kansas:</strong> Photo ID required. No ID? Request a free state ID from the KDOR.</p>
+            </div>
+          </div>
+
+          <div class="polling-detail-card">
+            <div class="polling-detail-card__icon polling-detail-card__icon--purple">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 8 12 12 14 14"/></svg>
+            </div>
+            <div>
+              <h4>Missouri Same-Day Registration</h4>
+              <p>Missouri allows <strong>same-day voter registration</strong> at your polling place on Election Day. Bring a valid MO photo ID showing your current address.</p>
+            </div>
+          </div>
+
+          <div class="polling-detail-card">
+            <div class="polling-detail-card__icon polling-detail-card__icon--orange">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <div>
+              <h4>Need a Ride?</h4>
+              <p>Lyft and Uber offer discounted rides on Election Day. Check <strong>VoteRiders.org</strong> for free transportation resources in KC.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- County Offices -->
+      <div class="county-cards">
+        <h3 class="county-cards__title">Kansas City Area Election Offices</h3>
+        <div class="county-grid">
+          <div class="county-card">
+            <h4>Jackson County (KCMO)</h4>
+            <p>Election Board of Jackson County</p>
+            <address>3315 E Truman Rd, Kansas City, MO 64127</address>
+            <a href="tel:+18164822925">(816) 482-2925</a>
+          </div>
+          <div class="county-card">
+            <h4>Clay County (MO)</h4>
+            <p>Clay County Election Board</p>
+            <address>1901 NE 48th St, Kansas City, MO 64118</address>
+            <a href="tel:+18164079500">(816) 407-9500</a>
+          </div>
+          <div class="county-card">
+            <h4>Johnson County (KS)</h4>
+            <p>Johnson County Election Office</p>
+            <address>2101 E Kansas City Rd, Olathe, KS 66061</address>
+            <a href="tel:+19136826000">(913) 682-6000</a>
+          </div>
+          <div class="county-card">
+            <h4>Wyandotte County (KS)</h4>
+            <p>Unified Government Election Office</p>
+            <address>710 N 7th St, Kansas City, KS 66101</address>
+            <a href="tel:+19135736521">(913) 573-6521</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section--alt" id="faq">
+    <div class="container">
+      <div class="section__header">
+        <div class="section__tag">Got Questions?</div>
+        <h2 class="section__title">Frequently Asked Questions</h2>
+        <p class="section__subtitle">Answers to the most common questions from Kansas City voters.</p>
+      </div>
+
+      <div class="faq">
+        <div class="faq__item" data-faq>
+          <button class="faq__question" aria-expanded="false">
+            <span>Can I register to vote on Election Day in Kansas City?</span>
+            <svg class="faq__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq__answer">
+            <p><strong>Missouri:</strong> Yes! Missouri allows same-day voter registration at your polling place on Election Day. You must bring a valid Missouri photo ID with your current address. You'll cast a regular ballot.</p>
+            <p><strong>Kansas:</strong> No. Kansas requires registration at least 21 days before Election Day. The deadline for the November 2025 election is October 14, 2025.</p>
+          </div>
+        </div>
+
+        <div class="faq__item" data-faq>
+          <button class="faq__question" aria-expanded="false">
+            <span>What if I moved recently? Do I need to re-register?</span>
+            <svg class="faq__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq__answer">
+            <p>Yes, if you moved to a new address you should update your voter registration. In Missouri, you can update online, by mail, or in person before the registration deadline. If you moved within the same county in Missouri and didn't update, you may be able to cast a provisional ballot at your new polling place.</p>
+          </div>
+        </div>
+
+        <div class="faq__item" data-faq>
+          <button class="faq__question" aria-expanded="false">
+            <span>Can I vote if I have a felony conviction?</span>
+            <svg class="faq__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq__answer">
+            <p><strong>Missouri:</strong> Your voting rights are automatically restored once you complete your sentence, including probation and parole. You can register again immediately after release.</p>
+            <p><strong>Kansas:</strong> Your rights are restored after completing your full sentence, including probation and parole. You must re-register after restoration.</p>
+          </div>
+        </div>
+
+        <div class="faq__item" data-faq>
+          <button class="faq__question" aria-expanded="false">
+            <span>How do I vote absentee / by mail?</span>
+            <svg class="faq__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq__answer">
+            <p><strong>Missouri:</strong> Any registered voter may vote absentee. Request a ballot from your county election board or online at the Secretary of State's website. Ballots must be notarized and returned by Election Day. The request deadline is typically the second Wednesday before the election.</p>
+            <p><strong>Kansas:</strong> Any registered voter may vote by mail — no excuse needed. Request a ballot online, by mail, or by fax. Return by mail or in person by the close of polls on Election Day.</p>
+          </div>
+        </div>
+
+        <div class="faq__item" data-faq>
+          <button class="faq__question" aria-expanded="false">
+            <span>What photo ID is accepted at Missouri and Kansas polls?</span>
+            <svg class="faq__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq__answer">
+            <p>Both states require a <strong>current, valid photo ID</strong>. Accepted forms include:</p>
+            <ul>
+              <li>Missouri or Kansas driver's license or non-driver ID</li>
+              <li>U.S. Passport or passport card</li>
+              <li>Military ID</li>
+              <li>Tribal ID</li>
+              <li>Student ID (Missouri: must include signature)</li>
+            </ul>
+            <p>No photo ID? Missouri offers a free Voter ID Card. Kansas offers a free non-driver ID — contact your county election office for details.</p>
+          </div>
+        </div>
+
+        <div class="faq__item" data-faq>
+          <button class="faq__question" aria-expanded="false">
+            <span>I'm a student. Where do I register — my college address or home?</span>
+            <svg class="faq__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq__answer">
+            <p>Your choice! You can register at either your school address or your parents' home — whichever you consider your primary residence. You can only be registered in one place. Consider which community's local races (mayor, school board, city council) matter more to you.</p>
+          </div>
+        </div>
+
+        <div class="faq__item" data-faq>
+          <button class="faq__question" aria-expanded="false">
+            <span>Is my voter registration information public?</span>
+            <svg class="faq__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq__answer">
+            <p>Some voter registration data (like your name and address) is part of the public voter rolls and may be accessed by political campaigns, researchers, and journalists. However, your Social Security number, driver's license number, and signature are never made public. Both Missouri and Kansas have specific laws governing how voter data may be used.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resources Banner -->
+  <section class="resources">
+    <div class="container">
+      <h2 class="resources__title">More Resources for KC Voters</h2>
+      <div class="resources__grid">
+        <a href="https://www.sos.mo.gov/elections" target="_blank" rel="noopener" class="resource-card">
+          <div class="resource-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <span>MO Secretary of State</span>
+          <svg class="resource-card__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="https://sos.ks.gov/elections/elections.html" target="_blank" rel="noopener" class="resource-card">
+          <div class="resource-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <span>KS Secretary of State</span>
+          <svg class="resource-card__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="https://www.vote.org" target="_blank" rel="noopener" class="resource-card">
+          <div class="resource-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          </div>
+          <span>Vote.org Tools</span>
+          <svg class="resource-card__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="https://www.vote411.org" target="_blank" rel="noopener" class="resource-card">
+          <div class="resource-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+          </div>
+          <span>VOTE411 Voter Guide</span>
+          <svg class="resource-card__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="https://www.rockthevote.org" target="_blank" rel="noopener" class="resource-card">
+          <div class="resource-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <span>Rock the Vote</span>
+          <svg class="resource-card__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="https://www.voterriders.org" target="_blank" rel="noopener" class="resource-card">
+          <div class="resource-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <span>VoteRiders (Free IDs)</span>
+          <svg class="resource-card__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="#" class="nav__logo">
+            <span class="nav__logo-mark">KC</span>
+            <span class="nav__logo-text">Votes</span>
+          </a>
+          <p>A civic resource for Kansas City residents. Nonpartisan. Free. Built for the community.</p>
+        </div>
+        <div class="footer__links">
+          <div class="footer__col">
+            <h4>Register</h4>
+            <ul>
+              <li><a href="https://www.sos.mo.gov/elections/goVoteMissouri/register" target="_blank" rel="noopener">Register in Missouri</a></li>
+              <li><a href="https://www.kdor.ks.gov/Apps/VoterReg/Default.aspx" target="_blank" rel="noopener">Register in Kansas</a></li>
+              <li><a href="#register">How to Register</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h4>Vote</h4>
+            <ul>
+              <li><a href="#polling">Find Polling Place</a></li>
+              <li><a href="#deadlines">Election Deadlines</a></li>
+              <li><a href="https://www.vote411.org" target="_blank" rel="noopener">Research Candidates</a></li>
+            </ul>
+          </div>
+          <div class="footer__col">
+            <h4>Help</h4>
+            <ul>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="https://www.voterriders.org" target="_blank" rel="noopener">Get a Free ID</a></li>
+              <li><a href="https://www.voterriders.org" target="_blank" rel="noopener">Get a Ride to Vote</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>KC Votes is a nonpartisan civic resource. Information is for guidance only — always verify with your official county election office. &copy; 2025 KC Votes.</p>
+        <div class="footer__badges">
+          <span class="footer__badge">Nonpartisan</span>
+          <span class="footer__badge">Free Resource</span>
+          <span class="footer__badge">Kansas City</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
