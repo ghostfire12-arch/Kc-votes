@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KC Votes — Option A: Bold Dark Civic</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0b1120;
+      --deep:   #111827;
+      --card:   #1a2438;
+      --border: #253047;
+      --gold:   #f5a623;
+      --gold2:  #e08c10;
+      --teal:   #00c9a7;
+      --white:  #f0f4ff;
+      --muted:  #8892a4;
+      --radius: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6vw;
+      height: 64px;
+      background: rgba(11,17,32,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: var(--gold);
+      display: grid; place-items: center;
+      font-weight: 900; font-size: 18px; color: var(--navy);
+    }
+    .nav-name { font-size: 1.15rem; font-weight: 700; color: var(--white); letter-spacing: .02em; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: .9rem;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--gold); color: var(--navy);
+      padding: 8px 20px; border-radius: 6px;
+      font-weight: 700; font-size: .88rem;
+      text-decoration: none; transition: background .2s;
+    }
+    .nav-cta:hover { background: var(--gold2); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 88vh;
+      display: flex; align-items: center;
+      padding: 80px 6vw 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 70% 50%, rgba(245,166,35,.08) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 10% 80%, rgba(0,201,167,.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-content { max-width: 680px; position: relative; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(245,166,35,.12); border: 1px solid rgba(245,166,35,.3);
+      color: var(--gold); border-radius: 20px;
+      padding: 5px 14px; font-size: .8rem; font-weight: 600;
+      letter-spacing: .06em; text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow span { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 900; line-height: 1.12;
+      letter-spacing: -.02em;
+      margin-bottom: 22px;
+    }
+    h1 em { font-style: normal; color: var(--gold); }
+    .hero-sub {
+      font-size: 1.1rem; color: var(--muted);
+      max-width: 520px; margin-bottom: 36px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--gold); color: var(--navy);
+      padding: 14px 30px; border-radius: 8px;
+      font-weight: 800; font-size: 1rem;
+      text-decoration: none; transition: transform .15s, background .2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { background: var(--gold2); transform: translateY(-1px); }
+    .btn-ghost {
+      border: 1.5px solid var(--border); color: var(--white);
+      padding: 14px 28px; border-radius: 8px;
+      font-weight: 600; font-size: 1rem;
+      text-decoration: none; transition: border-color .2s, background .2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-ghost:hover { border-color: var(--gold); background: rgba(245,166,35,.06); }
+    .hero-stats {
+      display: flex; gap: 40px; margin-top: 56px;
+      padding-top: 32px; border-top: 1px solid var(--border);
+    }
+    .stat-val { font-size: 1.8rem; font-weight: 800; color: var(--gold); }
+    .stat-label { font-size: .8rem; color: var(--muted); margin-top: 2px; }
+
+    /* ── SECTION BASE ── */
+    section { padding: 80px 6vw; }
+    .section-label {
+      display: inline-block;
+      color: var(--teal); font-size: .78rem; font-weight: 700;
+      letter-spacing: .1em; text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 800; line-height: 1.2;
+      margin-bottom: 14px;
+    }
+    .section-sub { color: var(--muted); max-width: 520px; margin-bottom: 48px; }
+
+    /* ── ELECTIONS GRID ── */
+    .elections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .election-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+      transition: border-color .2s, transform .2s;
+      cursor: pointer; text-decoration: none; display: block; color: inherit;
+    }
+    .election-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .election-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+    .ec-badge {
+      font-size: .72rem; font-weight: 700; letter-spacing: .06em;
+      text-transform: uppercase; padding: 3px 10px; border-radius: 4px;
+    }
+    .badge-live   { background: rgba(0,201,167,.15); color: var(--teal); }
+    .badge-soon   { background: rgba(245,166,35,.15); color: var(--gold); }
+    .badge-closed { background: rgba(136,146,164,.15); color: var(--muted); }
+    .ec-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+    .ec-meta { font-size: .82rem; color: var(--muted); }
+    .progress-bar {
+      height: 4px; background: var(--border); border-radius: 2px;
+      margin-top: 16px; overflow: hidden;
+    }
+    .progress-fill { height: 100%; background: var(--teal); border-radius: 2px; }
+
+    /* ── HOW IT WORKS ── */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 24px; }
+    .step {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px 24px;
+    }
+    .step-num {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(245,166,35,.12); border: 1px solid rgba(245,166,35,.3);
+      color: var(--gold); font-weight: 800; font-size: 1rem;
+      display: grid; place-items: center; margin-bottom: 16px;
+    }
+    .step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .step p { font-size: .87rem; color: var(--muted); }
+
+    /* ── RESULTS ── */
+    .results-section { background: var(--deep); }
+    .results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    @media (max-width: 640px) { .results-grid { grid-template-columns: 1fr; } }
+    .result-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+    }
+    .result-title { font-size: 1rem; font-weight: 700; margin-bottom: 20px; }
+    .candidate { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .cand-name { font-size: .9rem; font-weight: 600; }
+    .cand-pct { font-size: .9rem; font-weight: 700; color: var(--gold); }
+    .cand-bar { height: 6px; background: var(--border); border-radius: 3px; margin-bottom: 6px; overflow: hidden; }
+    .cand-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--teal)); border-radius: 3px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--deep); border-top: 1px solid var(--border);
+      padding: 40px 6vw; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    footer p { color: var(--muted); font-size: .85rem; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a { color: var(--muted); font-size: .85rem; text-decoration: none; }
+    .footer-links a:hover { color: var(--white); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-stats { gap: 24px; }
+      .results-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">
+    <div class="nav-logo">KC</div>
+    <span class="nav-name">KC Votes</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#elections">Elections</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a class="nav-cta" href="#elections">Cast Your Vote</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span></span>Kansas City's Official Voting Platform</div>
+    <h1>Your Voice.<br><em>Your City.</em><br>Your Vote.</h1>
+    <p class="hero-sub">
+      Participate in local elections, community polls, and city initiatives.
+      Secure, transparent, and accessible for every Kansas City resident.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#elections">→ View Open Elections</a>
+      <a class="btn-ghost" href="#results">See Current Results</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-val">48,320</div>
+        <div class="stat-label">Votes Cast This Cycle</div>
+      </div>
+      <div>
+        <div class="stat-val">12</div>
+        <div class="stat-label">Active Elections</div>
+      </div>
+      <div>
+        <div class="stat-val">3</div>
+        <div class="stat-label">Days Remaining</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ELECTIONS -->
+<section id="elections">
+  <span class="section-label">Open Now</span>
+  <h2 class="section-title">Active Elections &amp; Polls</h2>
+  <p class="section-sub">Cast your vote on issues shaping Kansas City today.</p>
+
+  <div class="elections-grid">
+    <a class="election-card" href="#">
+      <div class="election-card-top">
+        <h3 class="ec-title">City Council — District 3</h3>
+        <span class="ec-badge badge-live">Live</span>
+      </div>
+      <p class="ec-meta">Closes June 4, 2026 · 14,200 votes cast</p>
+      <div class="progress-bar"><div class="progress-fill" style="width:68%"></div></div>
+    </a>
+    <a class="election-card" href="#">
+      <div class="election-card-top">
+        <h3 class="ec-title">Proposition B — Park Funding</h3>
+        <span class="ec-badge badge-live">Live</span>
+      </div>
+      <p class="ec-meta">Closes June 4, 2026 · 9,870 votes cast</p>
+      <div class="progress-bar"><div class="progress-fill" style="width:45%"></div></div>
+    </a>
+    <a class="election-card" href="#">
+      <div class="election-card-top">
+        <h3 class="ec-title">School Board — At Large Seat</h3>
+        <span class="ec-badge badge-live">Live</span>
+      </div>
+      <p class="ec-meta">Closes June 4, 2026 · 7,100 votes cast</p>
+      <div class="progress-bar"><div class="progress-fill" style="width:29%"></div></div>
+    </a>
+    <a class="election-card" href="#">
+      <div class="election-card-top">
+        <h3 class="ec-title">Mayoral Primary</h3>
+        <span class="ec-badge badge-soon">Opens June 10</span>
+      </div>
+      <p class="ec-meta">Registration closes June 8, 2026</p>
+      <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+    </a>
+    <a class="election-card" href="#">
+      <div class="election-card-top">
+        <h3 class="ec-title">Transit Expansion — Q2 Survey</h3>
+        <span class="ec-badge badge-live">Live</span>
+      </div>
+      <p class="ec-meta">Closes June 6, 2026 · 21,050 votes cast</p>
+      <div class="progress-bar"><div class="progress-fill" style="width:83%"></div></div>
+    </a>
+    <a class="election-card" href="#">
+      <div class="election-card-top">
+        <h3 class="ec-title">Neighborhood Budget Initiative</h3>
+        <span class="ec-badge badge-soon">Opens June 12</span>
+      </div>
+      <p class="ec-meta">Community input period begins soon</p>
+      <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+    </a>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" style="background: var(--deep);">
+  <span class="section-label">Process</span>
+  <h2 class="section-title">How Voting Works</h2>
+  <p class="section-sub">Three simple steps to make your voice heard.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Register</h3>
+      <p>Verify your Kansas City residency with your address and ID. Takes under 2 minutes.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>Review</h3>
+      <p>Read candidate profiles, proposition summaries, and community impact reports.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>Vote</h3>
+      <p>Cast your ballot securely. Each vote is cryptographically verified and anonymized.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h3>Track</h3>
+      <p>Follow live results and receive notifications when final tallies are published.</p>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results" class="results-section">
+  <span class="section-label">Transparency</span>
+  <h2 class="section-title">Live Results</h2>
+  <p class="section-sub">Real-time tallies updated every 5 minutes during active elections.</p>
+
+  <div class="results-grid">
+    <div class="result-card">
+      <p class="result-title">City Council — District 3</p>
+      <div class="candidate">
+        <span class="cand-name">Jordan Rivera</span>
+        <span class="cand-pct">52%</span>
+      </div>
+      <div class="cand-bar"><div class="cand-fill" style="width:52%"></div></div>
+      <div class="candidate">
+        <span class="cand-name">Marcus Webb</span>
+        <span class="cand-pct">31%</span>
+      </div>
+      <div class="cand-bar"><div class="cand-fill" style="width:31%"></div></div>
+      <div class="candidate">
+        <span class="cand-name">Nia Okafor</span>
+        <span class="cand-pct">17%</span>
+      </div>
+      <div class="cand-bar"><div class="cand-fill" style="width:17%"></div></div>
+    </div>
+
+    <div class="result-card">
+      <p class="result-title">Proposition B — Park Funding</p>
+      <div class="candidate">
+        <span class="cand-name">Yes — Approve Funding</span>
+        <span class="cand-pct">63%</span>
+      </div>
+      <div class="cand-bar"><div class="cand-fill" style="width:63%"></div></div>
+      <div class="candidate">
+        <span class="cand-name">No — Reject Funding</span>
+        <span class="cand-pct">37%</span>
+      </div>
+      <div class="cand-bar"><div class="cand-fill" style="width:37%"></div></div>
+    </div>
+
+    <div class="result-card">
+      <p class="result-title">Transit Expansion Survey</p>
+      <div class="candidate">
+        <span class="cand-name">Strongly Support</span>
+        <span class="cand-pct">44%</span>
+      </div>
+      <div class="cand-bar"><div class="cand-fill" style="width:44%"></div></div>
+      <div class="candidate">
+        <span class="cand-name">Support</span>
+        <span class="cand-pct">28%</span>
+      </div>
+      <div class="cand-bar"><div class="cand-fill" style="width:28%"></div></div>
+      <div class="candidate">
+        <span class="cand-name">Oppose / Strongly Oppose</span>
+        <span class="cand-pct">28%</span>
+      </div>
+      <div class="cand-bar"><div class="cand-fill" style="width:28%"></div></div>
+    </div>
+
+    <div class="result-card">
+      <p class="result-title">School Board — At Large Seat</p>
+      <div class="candidate">
+        <span class="cand-name">Priya Nair</span>
+        <span class="cand-pct">48%</span>
+      </div>
+      <div class="cand-bar"><div class="cand-fill" style="width:48%"></div></div>
+      <div class="candidate">
+        <span class="cand-name">Charles Drummond</span>
+        <span class="cand-pct">41%</span>
+      </div>
+      <div class="cand-bar"><div class="cand-fill" style="width:41%"></div></div>
+      <div class="candidate">
+        <span class="cand-name">Write-In</span>
+        <span class="cand-pct">11%</span>
+      </div>
+      <div class="cand-bar"><div class="cand-fill" style="width:11%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 KC Votes · Kansas City, Missouri · A secure civic platform</p>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Accessibility</a>
+    <a href="#">Contact</a>
+    <a href="#">Open Data</a>
+  </div>
+</footer>
+
+</body>
+</html>

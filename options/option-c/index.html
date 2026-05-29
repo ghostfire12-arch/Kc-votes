@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KC Votes — Option C: Editorial Magazine</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:      #0d0f14;
+      --ink2:     #1c2130;
+      --sub:      #6b7280;
+      --rule:     #e8eaee;
+      --bg:       #fafafa;
+      --white:    #ffffff;
+      --red:      #e03030;
+      --red2:     #c02020;
+      --red-l:    #fef2f2;
+      --yellow:   #fbbf24;
+      --blue:     #2563eb;
+      --blue-l:   #eff6ff;
+      --green:    #059669;
+      --radius:   6px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    /* ── TOP BAR ── */
+    .topbar {
+      background: var(--ink);
+      color: rgba(255,255,255,.6);
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .72rem; letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 7px 5vw;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .topbar a { color: rgba(255,255,255,.6); text-decoration: none; }
+    .topbar-right { display: flex; gap: 20px; }
+
+    /* ── MASTHEAD ── */
+    .masthead {
+      background: var(--white);
+      border-bottom: 2px solid var(--ink);
+      padding: 20px 5vw 16px;
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 20px;
+    }
+    .masthead-title {
+      font-family: 'Georgia', serif;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 700; letter-spacing: -.03em;
+      line-height: 1;
+    }
+    .masthead-title span { color: var(--red); }
+    .masthead-sub {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .72rem; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--sub);
+      margin-top: 4px;
+    }
+    .masthead-date {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .78rem; color: var(--sub); text-align: right;
+    }
+    .masthead-cta {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      background: var(--red); color: white;
+      padding: 9px 20px; border-radius: 4px;
+      font-size: .82rem; font-weight: 700;
+      text-decoration: none; white-space: nowrap;
+      transition: background .2s;
+    }
+    .masthead-cta:hover { background: var(--red2); }
+
+    /* ── SECTION NAV ── */
+    .sec-nav {
+      background: var(--white); border-bottom: 1px solid var(--rule);
+      padding: 0 5vw;
+      display: flex; gap: 0; overflow-x: auto;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      scrollbar-width: none;
+    }
+    .sec-nav::-webkit-scrollbar { display: none; }
+    .sec-nav a {
+      white-space: nowrap; padding: 12px 20px;
+      color: var(--sub); text-decoration: none;
+      font-size: .8rem; font-weight: 600;
+      letter-spacing: .04em; text-transform: uppercase;
+      border-bottom: 2px solid transparent;
+      transition: color .15s, border-color .15s;
+    }
+    .sec-nav a:hover,
+    .sec-nav a.active { color: var(--ink); border-bottom-color: var(--red); }
+
+    /* ── LAYOUT ── */
+    .page-wrap { max-width: 1140px; margin: 0 auto; padding: 0 5vw; }
+
+    /* ── BREAKING BANNER ── */
+    .breaking {
+      background: var(--red); color: white;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .8rem; font-weight: 700;
+      padding: 10px 5vw;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .breaking-label {
+      background: white; color: var(--red);
+      padding: 2px 8px; border-radius: 2px;
+      font-size: .7rem; letter-spacing: .08em;
+      white-space: nowrap;
+    }
+    .breaking-text { letter-spacing: .01em; }
+
+    /* ── HERO GRID ── */
+    .hero-grid {
+      padding: 32px 5vw 0;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 0;
+    }
+    @media (max-width: 760px) { .hero-grid { grid-template-columns: 1fr; } }
+
+    .feature-story {
+      grid-row: span 2;
+      padding-right: 32px;
+      border-right: 1px solid var(--rule);
+    }
+    .feature-img {
+      width: 100%; aspect-ratio: 16/9;
+      background: linear-gradient(135deg, #1c2130, #2a3a5c);
+      border-radius: 4px; margin-bottom: 18px;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .feature-img-inner {
+      text-align: center; color: rgba(255,255,255,.2);
+      font-size: 4rem; font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-weight: 900; letter-spacing: -.04em;
+    }
+    .feature-img::after {
+      content: 'ELECTION DAY';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 30px 20px 18px;
+      background: linear-gradient(transparent, rgba(0,0,0,.7));
+      color: white; font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+      font-weight: 700;
+    }
+    .feature-kicker {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .7rem; font-weight: 800;
+      color: var(--red); letter-spacing: .1em;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .feature-title {
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      font-weight: 700; line-height: 1.2;
+      letter-spacing: -.01em; margin-bottom: 10px;
+    }
+    .feature-deck {
+      font-size: 1rem; color: var(--sub);
+      border-top: 2px solid var(--ink); padding-top: 10px;
+      margin-bottom: 10px;
+    }
+    .byline {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .75rem; color: var(--sub);
+      letter-spacing: .02em;
+    }
+    .byline strong { color: var(--ink); }
+
+    .sidebar-stories { padding-left: 28px; }
+    .sidebar-story {
+      padding-bottom: 20px; margin-bottom: 20px;
+      border-bottom: 1px solid var(--rule);
+      text-decoration: none; display: block; color: inherit;
+    }
+    .sidebar-story:last-child { border-bottom: none; }
+    .sidebar-story:hover .ss-title { color: var(--red); }
+    .ss-kicker {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .65rem; font-weight: 800;
+      color: var(--red); letter-spacing: .1em;
+      text-transform: uppercase; margin-bottom: 5px;
+    }
+    .ss-title { font-size: .98rem; font-weight: 700; line-height: 1.3; transition: color .15s; }
+    .ss-deck { font-size: .83rem; color: var(--sub); margin-top: 5px; }
+
+    /* ── DIVIDER ── */
+    .section-rule {
+      border: none; border-top: 1px solid var(--rule);
+      margin: 32px 5vw 0;
+    }
+    .section-head {
+      padding: 28px 5vw 0;
+      display: flex; align-items: baseline; gap: 16px;
+    }
+    .sh-title {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .7rem; font-weight: 800;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--ink); padding-right: 16px;
+      border-right: 1px solid var(--rule);
+    }
+    .sh-link {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .75rem; color: var(--red);
+      text-decoration: none;
+    }
+
+    /* ── ELECTIONS STRIP ── */
+    .elections-strip {
+      padding: 20px 5vw 36px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px;
+    }
+    .el-item { border-top: 3px solid var(--rule); padding-top: 14px; }
+    .el-item.live { border-top-color: var(--red); }
+    .el-item.soon { border-top-color: var(--yellow); }
+    .el-badge {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .62rem; font-weight: 800; letter-spacing: .1em;
+      text-transform: uppercase; margin-bottom: 7px;
+    }
+    .el-item.live .el-badge { color: var(--red); }
+    .el-item.soon .el-badge { color: #92400e; }
+    .el-title { font-size: .95rem; font-weight: 700; line-height: 1.3; margin-bottom: 5px; }
+    .el-meta {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .75rem; color: var(--sub);
+    }
+    .el-progress { height: 3px; background: var(--rule); margin-top: 12px; border-radius: 1px; overflow: hidden; }
+    .el-fill { height: 100%; background: var(--red); border-radius: 1px; }
+
+    /* ── RESULTS ── */
+    .results-section-wrap {
+      background: var(--ink); padding: 40px 5vw;
+    }
+    .results-header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 24px;
+    }
+    .results-heading {
+      color: white;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .7rem; font-weight: 800;
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+    .results-note {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .72rem; color: rgba(255,255,255,.4);
+    }
+    .results-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 20px;
+    }
+    .rc {
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 4px; padding: 20px;
+    }
+    .rc-title {
+      color: rgba(255,255,255,.5);
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .rc-row { margin-bottom: 10px; }
+    .rc-top { display: flex; justify-content: space-between; margin-bottom: 5px; }
+    .rc-name { color: white; font-size: .85rem; font-family: 'Helvetica Neue', Arial, sans-serif; }
+    .rc-pct { color: white; font-size: .85rem; font-weight: 700; font-family: 'Helvetica Neue', Arial, sans-serif; }
+    .rc-bar { height: 3px; background: rgba(255,255,255,.1); border-radius: 1px; overflow: hidden; }
+    .rc-fill { height: 100%; background: rgba(255,255,255,.6); border-radius: 1px; }
+    .rc-fill.leading { background: var(--yellow); }
+
+    /* ── ABOUT ── */
+    .about-band {
+      padding: 48px 5vw;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+      border-top: 1px solid var(--rule);
+    }
+    @media (max-width: 640px) { .about-band { grid-template-columns: 1fr; } }
+    .about-kicker {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .68rem; font-weight: 800; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--red); margin-bottom: 10px;
+    }
+    .about-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 12px; }
+    .about-body { font-size: .92rem; color: var(--sub); margin-bottom: 20px; }
+    .about-link {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .82rem; font-weight: 700; color: var(--red);
+      text-decoration: none; border-bottom: 1px solid var(--red);
+      padding-bottom: 1px;
+    }
+    .about-list { list-style: none; }
+    .about-list li {
+      padding: 14px 0; border-top: 1px solid var(--rule);
+      font-size: .88rem; display: flex; align-items: flex-start; gap: 10px;
+    }
+    .about-list li::before {
+      content: '→';
+      color: var(--red); font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-weight: 700; flex-shrink: 0;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink2); color: rgba(255,255,255,.4);
+      padding: 28px 5vw;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: .75rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 12px;
+    }
+    .f-links { display: flex; gap: 20px; }
+    .f-links a { color: rgba(255,255,255,.4); text-decoration: none; }
+    .f-links a:hover { color: white; }
+
+    @media (max-width: 768px) {
+      .topbar-right { display: none; }
+      .masthead { flex-wrap: wrap; }
+      footer { flex-direction: column; text-align: center; }
+      .feature-story { border-right: none; padding-right: 0; border-bottom: 1px solid var(--rule); padding-bottom: 24px; }
+      .sidebar-stories { padding-left: 0; padding-top: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span>Kansas City, Missouri</span>
+  <div class="topbar-right">
+    <a href="#">Register</a>
+    <a href="#">Results Archive</a>
+    <a href="#">Open Data</a>
+  </div>
+</div>
+
+<!-- MASTHEAD -->
+<div class="masthead">
+  <div>
+    <div class="masthead-title">KC <span>Votes</span></div>
+    <div class="masthead-sub">The Kansas City Civic Voting Platform</div>
+  </div>
+  <div class="masthead-date">
+    Thursday, May 29, 2026<br>
+    <span style="font-size:.65rem;">Election Cycle Q2</span>
+  </div>
+  <a class="masthead-cta" href="#">Cast Your Vote</a>
+</div>
+
+<!-- SECTION NAV -->
+<div class="sec-nav">
+  <a href="#elections" class="active">Elections</a>
+  <a href="#results">Results</a>
+  <a href="#how">How It Works</a>
+  <a href="#about">About</a>
+  <a href="#">Archive</a>
+  <a href="#">Open Data</a>
+</div>
+
+<!-- BREAKING -->
+<div class="breaking">
+  <span class="breaking-label">Live Now</span>
+  <span class="breaking-text">Council District 3 · Prop B Parks Bond · School Board At-Large — voting closes June 4 at 8 PM CT</span>
+</div>
+
+<!-- HERO GRID -->
+<div class="hero-grid">
+  <div class="feature-story">
+    <div class="feature-img">
+      <div class="feature-img-inner">48,320</div>
+    </div>
+    <div class="feature-kicker">Q2 Election Cycle · Live</div>
+    <h1 class="feature-title">District 3 Council Race Heats Up as 48,000 Residents Cast Ballots</h1>
+    <p class="feature-deck">
+      With three days left in the current cycle, Jordan Rivera holds a 21-point lead over Marcus Webb —
+      but organizers say turnout in the Westside precincts could shift the outcome.
+    </p>
+    <div class="byline">By <strong>KC Votes Staff</strong> · Updated May 29, 2026</div>
+  </div>
+
+  <div class="sidebar-stories">
+    <a class="sidebar-story" href="#">
+      <div class="ss-kicker">Proposition B</div>
+      <div class="ss-title">Parks Bond Passes 63–37 in Early Returns</div>
+      <div class="ss-deck">The $4.2M measure appears headed for approval with two days remaining.</div>
+    </a>
+    <a class="sidebar-story" href="#">
+      <div class="ss-kicker">Transit Survey</div>
+      <div class="ss-title">72% of Respondents Back Light-Rail Expansion</div>
+      <div class="ss-deck">The Q3 proposal has drawn more than 21,000 responses since opening Monday.</div>
+    </a>
+    <a class="sidebar-story" href="#">
+      <div class="ss-kicker">School Board</div>
+      <div class="ss-title">Nair Leads Drummond by 7 Points in Tight At-Large Race</div>
+      <div class="ss-deck">Margin within reach of reversal — 7,100 votes counted so far.</div>
+    </a>
+  </div>
+</div>
+
+<!-- ELECTIONS -->
+<hr class="section-rule" id="elections">
+<div class="section-head">
+  <span class="sh-title">Open Elections</span>
+  <a class="sh-link" href="#">View all →</a>
+</div>
+<div class="elections-strip">
+  <div class="el-item live">
+    <div class="el-badge">Live · Closes Jun 4</div>
+    <div class="el-title">City Council — District 3</div>
+    <div class="el-meta">14,200 votes cast · 3 candidates</div>
+    <div class="el-progress"><div class="el-fill" style="width:68%"></div></div>
+  </div>
+  <div class="el-item live">
+    <div class="el-badge">Live · Closes Jun 4</div>
+    <div class="el-title">Proposition B — Park Funding</div>
+    <div class="el-meta">9,870 votes cast · Yes / No</div>
+    <div class="el-progress"><div class="el-fill" style="width:45%"></div></div>
+  </div>
+  <div class="el-item live">
+    <div class="el-badge">Live · Closes Jun 6</div>
+    <div class="el-title">Transit Expansion Survey</div>
+    <div class="el-meta">21,050 votes cast · 4 options</div>
+    <div class="el-progress"><div class="el-fill" style="width:83%"></div></div>
+  </div>
+  <div class="el-item live">
+    <div class="el-badge">Live · Closes Jun 4</div>
+    <div class="el-title">School Board — At Large Seat</div>
+    <div class="el-meta">7,100 votes cast · 2 candidates</div>
+    <div class="el-progress"><div class="el-fill" style="width:29%"></div></div>
+  </div>
+  <div class="el-item soon">
+    <div class="el-badge">Opens Jun 10</div>
+    <div class="el-title">Mayoral Primary</div>
+    <div class="el-meta">Registration closes June 8</div>
+    <div class="el-progress"><div class="el-fill" style="width:0%"></div></div>
+  </div>
+  <div class="el-item soon">
+    <div class="el-badge">Opens Jun 12</div>
+    <div class="el-title">Neighborhood Budget Initiative</div>
+    <div class="el-meta">District-level spending input</div>
+    <div class="el-progress"><div class="el-fill" style="width:0%"></div></div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div class="results-section-wrap" id="results">
+  <div class="results-header">
+    <span class="results-heading">Live Results — Updated Every 5 Min</span>
+    <span class="results-note">All votes anonymized · Cryptographically verified</span>
+  </div>
+  <div class="results-grid">
+    <div class="rc">
+      <div class="rc-title">City Council — District 3</div>
+      <div class="rc-row">
+        <div class="rc-top"><span class="rc-name">Jordan Rivera</span><span class="rc-pct">52%</span></div>
+        <div class="rc-bar"><div class="rc-fill leading" style="width:52%"></div></div>
+      </div>
+      <div class="rc-row">
+        <div class="rc-top"><span class="rc-name">Marcus Webb</span><span class="rc-pct">31%</span></div>
+        <div class="rc-bar"><div class="rc-fill" style="width:31%"></div></div>
+      </div>
+      <div class="rc-row">
+        <div class="rc-top"><span class="rc-name">Nia Okafor</span><span class="rc-pct">17%</span></div>
+        <div class="rc-bar"><div class="rc-fill" style="width:17%"></div></div>
+      </div>
+    </div>
+    <div class="rc">
+      <div class="rc-title">Proposition B — Park Funding</div>
+      <div class="rc-row">
+        <div class="rc-top"><span class="rc-name">Yes — Approve</span><span class="rc-pct">63%</span></div>
+        <div class="rc-bar"><div class="rc-fill leading" style="width:63%"></div></div>
+      </div>
+      <div class="rc-row">
+        <div class="rc-top"><span class="rc-name">No — Reject</span><span class="rc-pct">37%</span></div>
+        <div class="rc-bar"><div class="rc-fill" style="width:37%"></div></div>
+      </div>
+    </div>
+    <div class="rc">
+      <div class="rc-title">Transit Expansion Survey</div>
+      <div class="rc-row">
+        <div class="rc-top"><span class="rc-name">Strongly Support</span><span class="rc-pct">44%</span></div>
+        <div class="rc-bar"><div class="rc-fill leading" style="width:44%"></div></div>
+      </div>
+      <div class="rc-row">
+        <div class="rc-top"><span class="rc-name">Support</span><span class="rc-pct">28%</span></div>
+        <div class="rc-bar"><div class="rc-fill" style="width:28%"></div></div>
+      </div>
+      <div class="rc-row">
+        <div class="rc-top"><span class="rc-name">Oppose / Strongly Oppose</span><span class="rc-pct">28%</span></div>
+        <div class="rc-bar"><div class="rc-fill" style="width:28%"></div></div>
+      </div>
+    </div>
+    <div class="rc">
+      <div class="rc-title">School Board — At Large Seat</div>
+      <div class="rc-row">
+        <div class="rc-top"><span class="rc-name">Priya Nair</span><span class="rc-pct">48%</span></div>
+        <div class="rc-bar"><div class="rc-fill leading" style="width:48%"></div></div>
+      </div>
+      <div class="rc-row">
+        <div class="rc-top"><span class="rc-name">Charles Drummond</span><span class="rc-pct">41%</span></div>
+        <div class="rc-bar"><div class="rc-fill" style="width:41%"></div></div>
+      </div>
+      <div class="rc-row">
+        <div class="rc-top"><span class="rc-name">Write-In</span><span class="rc-pct">11%</span></div>
+        <div class="rc-bar"><div class="rc-fill" style="width:11%"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="about-band" id="about">
+  <div>
+    <div class="about-kicker">About KC Votes</div>
+    <h2 class="about-title">Secure, transparent civic participation for every Kansas City resident.</h2>
+    <p class="about-body">
+      KC Votes is the official online voting platform operated by the Kansas City civic authority.
+      Every ballot is encrypted end-to-end, anonymized before storage, and auditable by independent
+      observers through our open-data feed.
+    </p>
+    <a class="about-link" href="#">Read our security white paper</a>
+  </div>
+  <div id="how">
+    <div class="about-kicker">How It Works</div>
+    <ul class="about-list">
+      <li>Verify your KC residency with your address and state ID — takes under 2 minutes.</li>
+      <li>Read candidate profiles, proposition summaries, and community impact reports.</li>
+      <li>Cast your ballot. Each vote is cryptographically signed and anonymized before tallying.</li>
+      <li>Follow live results and receive a notification when final tallies are certified.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 KC Votes · Kansas City, Missouri · Official Civic Platform</span>
+  <div class="f-links">
+    <a href="#">Privacy</a>
+    <a href="#">Accessibility</a>
+    <a href="#">Contact</a>
+    <a href="#">Open Data</a>
+    <a href="#">Press</a>
+  </div>
+</footer>
+
+</body>
+</html>
